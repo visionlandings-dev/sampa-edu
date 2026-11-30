@@ -1,12 +1,10 @@
 /* Sampa Educacional — Pós-graduações
  *
- * 1) CHECKOUT_PADRAO: link de pagamento Asaas único da campanha (Pix à vista ou cartão
- *    em até 12x sem juros, R$ 1.327,50), usado por todos os cursos.
+ * 1) Links de pagamento Asaas da campanha (valem para os 15 cursos):
+ *    CHECKOUT_CARTAO = cartão de crédito em até 12x sem juros
+ *    CHECKOUT_PIX    = Pix (ou boleto) à vista
+ *    Com os dois preenchidos, o aluno escolhe a forma de pagamento depois da matrícula.
  *    CHECKOUT: opcional — link próprio de um curso; quando preenchido, tem prioridade.
- *    Fluxo: botão "Quero me matricular" → /pos/matricula?curso=<slug> → formulário
- *    → lead salvo no Sampa-Core (edu.leads) → redirecionamento para o link abaixo.
- *    Enquanto o link estiver vazio, o formulário salva o lead e avisa que a equipe
- *    envia o link de pagamento pelo WhatsApp ou e-mail.
  * 2) HOTMART: link de pagamento Hotmart de cada produto (canal Hotmart, páginas /hotmart/<curso>).
  *    Enquanto o link estiver vazio, o botão aparece como "Inscrições em breve" e não leva a lugar nenhum.
  * 3) FASES: campanhas em sequência, com as mesmas condições comerciais. A página mostra
@@ -20,7 +18,8 @@
 (function () {
   'use strict';
 
-  var CHECKOUT_PADRAO = '';
+  var CHECKOUT_CARTAO = 'https://www.asaas.com/000/c/kpkmvux2t4ghd6fa'; // cartão até 12x
+  var CHECKOUT_PIX = 'https://www.asaas.com/000/c/twbz1a57awf5s7xw';    // Pix/boleto à vista
 
   var CHECKOUT = {
     'educacao-especial-e-inclusiva': '',
@@ -77,10 +76,11 @@
   }
 
   window.SampaPos = {
-    checkoutFor: function (slug) {
-      var ok = function (u) { return u && /^https:\/\//.test(u); };
-      if (ok(CHECKOUT[slug])) return CHECKOUT[slug];
-      return ok(CHECKOUT_PADRAO) ? CHECKOUT_PADRAO : '';
+    // { cartao: url|'', pix: url|'' } para o curso
+    checkoutOptions: function (slug) {
+      var ok = function (u) { return u && /^https:\/\//.test(u) ? u : ''; };
+      if (ok(CHECKOUT[slug])) return { cartao: '', pix: '', unico: CHECKOUT[slug] };
+      return { cartao: ok(CHECKOUT_CARTAO), pix: ok(CHECKOUT_PIX), unico: '' };
     },
     promoActive: function () { return !!faseAtual(); },
     campanha: function () { var f = faseAtual(); return f ? f.nome : ''; },

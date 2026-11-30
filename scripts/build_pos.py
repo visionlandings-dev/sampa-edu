@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent / "public" / "pos"
 SITE = "https://sampaedu.com"
 WA = "5511967992285"
 GRADE_URL = "https://sampagroup.pvunypublica.com.br/curso/{}"
-ASSET_V = "20261130a"
+ASSET_V = "20261130b"
 DEADLINE_ISO = "2026-11-30T23:59:59-03:00"
 DEADLINE_TXT = "30/11/2026"   # 1ª fase; nome/prazo exibidos são trocados por /pos/pos.js (FASES)
 CAMPANHA = "Cyber Monday"  # nome exibido antes do pos.js aplicar a fase vigente
@@ -22,7 +22,7 @@ FINAL_ISO = "2026-12-15T23:59:59-03:00"  # fim da última fase (Black December),
 
 # Condição Black November das especializações de 360h (dados da Sampa)
 BLACK = {"de": "R$ 1.770,00", "por": "R$ 1.327,50", "por_num": "1327.50",
-         "parc": "12x R$ 110,63 sem juros no cartão de crédito", "off": "25% OFF"}
+         "parc": "12x R$ 110,62 sem juros no cartão de crédito", "off": "25% OFF"}
 SHOW_PRICE_360 = True  # mude para False para ocultar preço/prazo nas páginas
 
 BENEFITS = [
@@ -775,6 +775,23 @@ def page_matricula():
         <button class="pp-btn pp-btn--yellow pp-btn--block" type="submit" id="fsubmit">Continuar para o pagamento</button>
         <p class="pp-hint">Seus dados são usados apenas para a sua matrícula.</p>
       </form>
+      <div class="pp-success" id="pagamento" role="status" tabindex="-1" hidden>
+        <h2>Matrícula registrada.</h2>
+        <p>Escolha como prefere pagar o curso <strong id="pagamento-curso"></strong>:</p>
+        <div class="pp-pay">
+          <a class="pp-pay__opt" id="pay-pix" href="#">
+            <b>Pix à vista</b>
+            <span class="js-promo">{BLACK["por"]}</span>
+            <small>Confirmação em poucos segundos</small>
+          </a>
+          <a class="pp-pay__opt" id="pay-cartao" href="#">
+            <b>Cartão de crédito</b>
+            <span class="js-promo">até {BLACK["parc"].replace(" no cartão de crédito", "")}</span>
+            <small>Parcelamento em até 12x</small>
+          </a>
+        </div>
+        <p class="pp-hint">Você será levado ao checkout seguro do Asaas. Use o mesmo CPF informado na matrícula.</p>
+      </div>
       <div class="pp-success" id="success" role="status" tabindex="-1" hidden>
         <h2>Recebemos sua matrícula.</h2>
         <p>Nossa equipe envia o link de pagamento do curso <strong id="success-curso"></strong> pelo WhatsApp ou e-mail informado em até 1 dia útil.</p>

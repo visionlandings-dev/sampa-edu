@@ -137,10 +137,22 @@
       return;
     }
 
-    var checkout = window.SampaPos && window.SampaPos.checkoutFor(sel.value);
-    if (checkout) {
+    var op = window.SampaPos ? window.SampaPos.checkoutOptions(sel.value) : { cartao: '', pix: '', unico: '' };
+    var unico = op.unico || (op.cartao && !op.pix ? op.cartao : '') || (op.pix && !op.cartao ? op.pix : '');
+    if (unico) {
       btn.textContent = 'Indo para o pagamento…';
-      window.location.href = checkout;
+      window.location.href = unico;
+      return;
+    }
+    if (op.cartao && op.pix) {
+      // Dois links (Pix à vista e cartão em até 12x): o aluno escolhe
+      form.hidden = true;
+      $('pagamento-curso').textContent = c.name;
+      $('pay-pix').href = op.pix;
+      $('pay-cartao').href = op.cartao;
+      var pay = $('pagamento');
+      pay.hidden = false;
+      requestAnimationFrame(function () { pay.focus(); });
       return;
     }
 

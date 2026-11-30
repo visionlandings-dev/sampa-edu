@@ -435,7 +435,18 @@ body.pp {
 .pp-success h2 { font-size: 1.6rem; }
 .pp-success p { margin-top: .8rem; }
 .pp-success .pp-btn { margin-top: .4rem; }
-@media (max-width: 560px) { .pp-fields { grid-template-columns: 1fr; } }
+.pp-pay { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1.2rem; }
+.pp-pay__opt {
+  display: flex; flex-direction: column; gap: .25rem; padding: 1.1rem 1.2rem; min-height: 120px;
+  border: 2px solid var(--blue); border-radius: .9rem; text-decoration: none; color: var(--blue);
+  background: #fff; transition: background-color .15s ease, color .15s ease;
+}
+.pp-pay__opt b { font-family: var(--fd); font-size: 1.25rem; }
+.pp-pay__opt span { font-weight: 800; color: var(--ink); }
+.pp-pay__opt small { color: var(--muted); font-size: .82rem; }
+.pp-pay__opt:hover, .pp-pay__opt:focus-visible { background: var(--blue); color: #fff; }
+.pp-pay__opt:hover span, .pp-pay__opt:hover small, .pp-pay__opt:focus-visible span, .pp-pay__opt:focus-visible small { color: #fff; }
+@media (max-width: 560px) { .pp-fields, .pp-pay { grid-template-columns: 1fr; } }
 
 /* Footer */
 .pp-foot { background: var(--ink); color: #d0d4da; font-size: .88rem; padding-block: 2.2rem; }
