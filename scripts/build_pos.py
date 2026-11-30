@@ -14,10 +14,10 @@ ROOT = Path(__file__).resolve().parent.parent / "public" / "pos"
 SITE = "https://sampaedu.com"
 WA = "5511967992285"
 GRADE_URL = "https://sampagroup.pvunypublica.com.br/curso/{}"
-ASSET_V = "20261127h"
+ASSET_V = "20261130a"
 DEADLINE_ISO = "2026-11-30T23:59:59-03:00"
 DEADLINE_TXT = "30/11/2026"   # 1ª fase; nome/prazo exibidos são trocados por /pos/pos.js (FASES)
-CAMPANHA = "Black November"
+CAMPANHA = "Cyber Monday"  # nome exibido antes do pos.js aplicar a fase vigente
 FINAL_ISO = "2026-12-15T23:59:59-03:00"  # fim da última fase (Black December), mesmas condições
 
 # Condição Black November das especializações de 360h (dados da Sampa)
@@ -625,7 +625,7 @@ def page_black():
 {chr(10).join(cards)}
     </div>
   </section>""")
-    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Pós-graduações Black November — Sampa Educacional",
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Pós-graduações em condição especial — Sampa Educacional",
           "itemListElement": [{"@type": "ListItem", "position": i + 1,
                                "item": course_ld(c[2], c[3], path + "#" + c[0], 360)}
                               for i, c in enumerate(COURSES_12)]}
@@ -809,7 +809,7 @@ def tag_campaign(html):
         head_ = head_.replace(a, b)
     parts = _re.split(r"(<script\b.*?</script>)", body, flags=_re.S)
     for i in range(0, len(parts), 2):
-        parts[i] = (parts[i].replace(CAMPANHA, f"<span data-campanha>{CAMPANHA}</span>")
+        parts[i] = (parts[i].replace("Black November", f"<span data-campanha>{CAMPANHA}</span>")
                             .replace(DEADLINE_TXT, f"<span data-prazo>{DEADLINE_TXT}</span>"))
     return head_ + sep + "".join(parts)
 

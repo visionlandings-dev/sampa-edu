@@ -59,7 +59,7 @@
   };
 
   var FASES = [
-    { nome: 'Black November', fim: '2026-11-30T23:59:59-03:00' },
+    { nome: 'Cyber Monday', fim: '2026-11-30T23:59:59-03:00' },
     { nome: 'Black December', fim: '2026-12-15T23:59:59-03:00' }
   ];
 
