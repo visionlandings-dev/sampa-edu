@@ -162,7 +162,7 @@
     $('success-wa').href = 'https://wa.me/' + DATA.wa + '?text=' + encodeURIComponent(
       'Olá! Acabei de preencher a matrícula da pós-graduação em ' + c.name +
       (window.SampaPos && window.SampaPos.campanha() ? ' (' + window.SampaPos.campanha() + ')' : '') +
-      '. Pode me enviar o link de pagamento?');
+      '. Pode me enviar o link de pagamento? (ref. ED-SI-001)');
     var ok = $('success');
     ok.hidden = false;
     requestAnimationFrame(function () { ok.focus(); });
