@@ -13,8 +13,11 @@ import json
 ROOT = Path(__file__).resolve().parent.parent / "public" / "pos"
 SITE = "https://sampaedu.com"
 WA = "5511967992285"
+# Código de origem da campanha (formato MARCA-CANAL-CAMPANHA, planilha "Links de origem").
+# ED-SI-001 = Sampa Educacional, site, Black December. Trocar ao mudar de campanha.
+REF = "ED-SI-001"
 GRADE_URL = "https://sampagroup.pvunypublica.com.br/curso/{}"
-ASSET_V = "20261130b"
+ASSET_V = "20261204a"
 DEADLINE_ISO = "2026-11-30T23:59:59-03:00"
 DEADLINE_TXT = "30/11/2026"   # 1ª fase; nome/prazo exibidos são trocados por /pos/pos.js (FASES)
 CAMPANHA = "Cyber Monday"  # nome exibido antes do pos.js aplicar a fase vigente
@@ -263,6 +266,7 @@ def wa(course: str = "") -> str:
                "Pode me ajudar com a matrícula?")
     else:
         msg = "Olá! Quero conhecer as pós-graduações da Sampa Educacional."
+    msg += f" (ref. {REF})"
     return f"https://wa.me/{WA}?text={quote(msg)}"
 
 
